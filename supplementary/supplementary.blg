@@ -1,0 +1,89 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: supplementary.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: sample-base.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--empty publisher in ding-etal-2025-fusion
+Warning--empty address in ding-etal-2025-fusion
+Warning--empty publisher in ebner-etal-2020-multi
+Warning--empty address in ebner-etal-2020-multi
+Warning--empty publisher in he-etal-2023-revisiting
+Warning--empty address in he-etal-2023-revisiting
+Warning--empty publisher in li-etal-2023-intra
+Warning--empty address in li-etal-2023-intra
+Warning--empty publisher in li-etal-2021-document
+Warning--empty address in li-etal-2021-document
+Warning--empty publisher in lin-etal-2025-generation
+Warning--empty address in lin-etal-2025-generation
+Warning--empty publisher in liu-etal-2023-enhancing-document
+Warning--empty address in liu-etal-2023-enhancing-document
+Warning--empty publisher in liu-etal-2024-beyond-single
+Warning--empty address in liu-etal-2024-beyond-single
+Warning--empty publisher in ma-etal-2022-prompt
+Warning--empty address in ma-etal-2022-prompt
+Warning--empty publisher in sainz-etal-2024-gollie
+Warning--empty address in sainz-etal-2024-gollie
+Warning--empty publisher in sharif-etal-2025-regen
+Warning--empty address in sharif-etal-2025-regen
+Warning--empty publisher in wan-etal-2025-epig
+Warning--empty address in wan-etal-2025-epig
+Warning--empty publisher in wan-etal-2024-oee
+Warning--empty address in wan-etal-2024-oee
+Warning--no number and no volume in wei-etal-2023-chatie
+Warning--page numbers missing in both pages and numpages fields in wei-etal-2023-chatie
+Warning--empty publisher in xu-etal-2022-two
+Warning--empty address in xu-etal-2022-two
+Warning--empty publisher in zhang-etal-2024-hyperspherical
+Warning--empty address in zhang-etal-2024-hyperspherical
+Warning--empty publisher in zhou2024llms
+Warning--empty address in zhou2024llms
+You've used 17 entries,
+            5901 wiz_defined-function locations,
+            1405 strings with 19541 characters,
+and the built_in function-call counts, 25666 in all, are:
+= -- 2605
+> -- 1302
+< -- 0
++ -- 443
+- -- 424
+* -- 2055
+:= -- 2762
+add.period$ -- 85
+call.type$ -- 17
+change.case$ -- 174
+chr.to.int$ -- 17
+cite$ -- 51
+duplicate$ -- 2214
+empty$ -- 1519
+format.name$ -- 492
+if$ -- 5893
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 84
+newline$ -- 160
+num.names$ -- 136
+pop$ -- 956
+preamble$ -- 1
+purify$ -- 327
+quote$ -- 0
+skip$ -- 840
+stack$ -- 0
+substring$ -- 1888
+swap$ -- 261
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 496
+warning$ -- 34
+while$ -- 116
+width$ -- 0
+write$ -- 311
+(There were 34 warnings)

@@ -1,0 +1,279 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{17}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[\protect\citeauthoryear{Ding, Guo, Wang, Wang, Fu, Mu, and Zha}{Ding
+  et~al\mbox{.}}{2025}]%
+        {ding-etal-2025-fusion}
+\bibfield{author}{\bibinfo{person}{Guoxuan Ding}, \bibinfo{person}{Xiaobo Guo},
+  \bibinfo{person}{Xin Wang}, \bibinfo{person}{Lei Wang},
+  \bibinfo{person}{Tianshu Fu}, \bibinfo{person}{Nan Mu}, {and}
+  \bibinfo{person}{Daren Zha}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Fusion meets function: The adaptive
+  selection-generation approach in event argument extraction}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 31st International Conference on
+  Computational Linguistics (COLING)}}. \bibinfo{pages}{4359--4369}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Ebner, Xia, Culkin, Rawlins, and
+  Van~Durme}{Ebner et~al\mbox{.}}{2020}]%
+        {ebner-etal-2020-multi}
+\bibfield{author}{\bibinfo{person}{Seth Ebner}, \bibinfo{person}{Patrick Xia},
+  \bibinfo{person}{Ryan Culkin}, \bibinfo{person}{Kyle Rawlins}, {and}
+  \bibinfo{person}{Benjamin Van~Durme}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Multi-sentence argument linking}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 58th Annual Meeting of the
+  Association for Computational Linguistics (ACL)}}.
+  \bibinfo{pages}{8057--8077}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{He, Hu, and Tang}{He et~al\mbox{.}}{2023}]%
+        {he-etal-2023-revisiting}
+\bibfield{author}{\bibinfo{person}{Yuxin He}, \bibinfo{person}{Jingyue Hu},
+  {and} \bibinfo{person}{Buzhou Tang}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Revisiting event argument extraction: Can {EAE}
+  models learn better when being aware of event co-occurrences?}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 61st Annual Meeting of the
+  Association for Computational Linguistics (ACL)}}.
+  \bibinfo{pages}{12542--12556}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Li, Cao, Ren, Fang, Zhang, Li, and Wang}{Li
+  et~al\mbox{.}}{2023}]%
+        {li-etal-2023-intra}
+\bibfield{author}{\bibinfo{person}{Hao Li}, \bibinfo{person}{Yanan Cao},
+  \bibinfo{person}{Yubing Ren}, \bibinfo{person}{Fang Fang},
+  \bibinfo{person}{Lanxue Zhang}, \bibinfo{person}{Yingjie Li}, {and}
+  \bibinfo{person}{Shi Wang}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Intra-event and inter-event dependency-aware graph
+  network for event argument extraction}. In \bibinfo{booktitle}{\emph{Findings
+  of the Association for Computational Linguistics: EMNLP 2023}}.
+  \bibinfo{pages}{6362--6372}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Li, Ji, and Han}{Li et~al\mbox{.}}{2021}]%
+        {li-etal-2021-document}
+\bibfield{author}{\bibinfo{person}{Sha Li}, \bibinfo{person}{Heng Ji}, {and}
+  \bibinfo{person}{Jiawei Han}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Document-level event argument extraction by
+  conditional generation}. In \bibinfo{booktitle}{\emph{Proceedings of the 2021
+  Conference of the North American Chapter of the Association for Computational
+  Linguistics: Human Language Technologies (NAACL-HLT)}}.
+  \bibinfo{pages}{894--908}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Lin, Lyu, Wang, Chen, and Chen}{Lin
+  et~al\mbox{.}}{2025}]%
+        {lin-etal-2025-generation}
+\bibfield{author}{\bibinfo{person}{Xingjian Lin}, \bibinfo{person}{Shengfei
+  Lyu}, \bibinfo{person}{Xin Wang}, \bibinfo{person}{Qiuju Chen}, {and}
+  \bibinfo{person}{Huanhuan Chen}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Generation-augmented and embedding fusion in
+  document-level event argument extraction}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 31st International Conference on
+  Computational Linguistics (COLING)}}. \bibinfo{pages}{4078--4084}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Liu, Cheng, Zeng, and Qu}{Liu
+  et~al\mbox{.}}{2023}]%
+        {liu-etal-2023-enhancing-document}
+\bibfield{author}{\bibinfo{person}{Wanlong Liu}, \bibinfo{person}{Shaohuan
+  Cheng}, \bibinfo{person}{Dingyi Zeng}, {and} \bibinfo{person}{Hong Qu}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Enhancing document-level event argument extraction
+  with contextual clues and role relevance}. In
+  \bibinfo{booktitle}{\emph{Findings of the Association for Computational
+  Linguistics: ACL 2023}}. \bibinfo{pages}{12908--12922}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Liu, Zhou, Zeng, Xiao, Cheng, Zhang, Lee,
+  Zhang, and Chen}{Liu et~al\mbox{.}}{2024}]%
+        {liu-etal-2024-beyond-single}
+\bibfield{author}{\bibinfo{person}{Wanlong Liu}, \bibinfo{person}{Li Zhou},
+  \bibinfo{person}{DingYi Zeng}, \bibinfo{person}{Yichen Xiao},
+  \bibinfo{person}{Shaohuan Cheng}, \bibinfo{person}{Chen Zhang},
+  \bibinfo{person}{Grandee Lee}, \bibinfo{person}{Malu Zhang}, {and}
+  \bibinfo{person}{Wenyu Chen}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Beyond single-event extraction: Towards efficient
+  document-level multi-event argument extraction}. In
+  \bibinfo{booktitle}{\emph{Findings of the Association for Computational
+  Linguistics: ACL 2024}}. \bibinfo{pages}{9470--9487}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Ma, Wang, Cao, Li, Chen, Wang, and Shao}{Ma
+  et~al\mbox{.}}{2022}]%
+        {ma-etal-2022-prompt}
+\bibfield{author}{\bibinfo{person}{Yubo Ma}, \bibinfo{person}{Zehao Wang},
+  \bibinfo{person}{Yixin Cao}, \bibinfo{person}{Mukai Li},
+  \bibinfo{person}{Meiqi Chen}, \bibinfo{person}{Kun Wang}, {and}
+  \bibinfo{person}{Jing Shao}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Prompt for extraction? {PAIE}: Prompting argument
+  interaction for event argument extraction}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 60th Annual Meeting of the
+  Association for Computational Linguistics (ACL)}}.
+  \bibinfo{pages}{6759--6774}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Sainz, Garc{\'i}a-Ferrero, Agerri, Lopez~de
+  Lacalle, Rigau, and Agirre}{Sainz et~al\mbox{.}}{2024}]%
+        {sainz-etal-2024-gollie}
+\bibfield{author}{\bibinfo{person}{Oscar Sainz}, \bibinfo{person}{Iker
+  Garc{\'i}a-Ferrero}, \bibinfo{person}{Rodrigo Agerri}, \bibinfo{person}{Oier
+  Lopez~de Lacalle}, \bibinfo{person}{German Rigau}, {and}
+  \bibinfo{person}{Eneko Agirre}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{GoLLIE}: Annotation guidelines improve zero-shot
+  information extraction}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  International Conference on Learning Representations (ICLR)}}.
+  \bibinfo{pages}{1--25}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Sharif, Gatto, Basak, and Preum}{Sharif
+  et~al\mbox{.}}{2025}]%
+        {sharif-etal-2025-regen}
+\bibfield{author}{\bibinfo{person}{Omar Sharif}, \bibinfo{person}{Joseph
+  Gatto}, \bibinfo{person}{Madhusudan Basak}, {and}
+  \bibinfo{person}{Sarah~Masud Preum}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{ReGen}: A reliable evaluation framework for
+  generative event argument extraction}. In \bibinfo{booktitle}{\emph{Findings
+  of the Association for Computational Linguistics: EMNLP 2025}}.
+  \bibinfo{pages}{12146--12168}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Wan, Liu, Wan, Hu, Xiao, and Shuai}{Wan
+  et~al\mbox{.}}{2025}]%
+        {wan-etal-2025-epig}
+\bibfield{author}{\bibinfo{person}{Qizhi Wan}, \bibinfo{person}{Tao Liu},
+  \bibinfo{person}{Changxuan Wan}, \bibinfo{person}{Rong Hu},
+  \bibinfo{person}{Keli Xiao}, {and} \bibinfo{person}{Yuxin Shuai}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Event pattern-instance graph: A multi-round role
+  representation learning strategy for document-level event argument
+  extraction}. In \bibinfo{booktitle}{\emph{Findings of the Association for
+  Computational Linguistics: ACL 2025}}. \bibinfo{pages}{1865--1877}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Wan, Wan, Hu, Liu, Wenwu, Xu, Meihua, Tao,
+  Yang, and Xiong}{Wan et~al\mbox{.}}{2024}]%
+        {wan-etal-2024-oee}
+\bibfield{author}{\bibinfo{person}{Qizhi Wan}, \bibinfo{person}{Changxuan Wan},
+  \bibinfo{person}{Rong Hu}, \bibinfo{person}{Dexi Liu}, \bibinfo{person}{Xu
+  Wenwu}, \bibinfo{person}{Kang Xu}, \bibinfo{person}{Zou Meihua},
+  \bibinfo{person}{Liu Tao}, \bibinfo{person}{Jie Yang}, {and}
+  \bibinfo{person}{Zhenwei Xiong}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{OEE}-{CFC}: A dataset for open event extraction
+  from {C}hinese financial commentary}. In \bibinfo{booktitle}{\emph{Findings
+  of the Association for Computational Linguistics: EMNLP 2024}}.
+  \bibinfo{pages}{4446--4459}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Wei, Cui, Cheng, Wang, Zhang, Huang, Xie, Xu,
+  Chen, Zhang, Jiang, and Han}{Wei et~al\mbox{.}}{2023}]%
+        {wei-etal-2023-chatie}
+\bibfield{author}{\bibinfo{person}{Xiang Wei}, \bibinfo{person}{Xingyu Cui},
+  \bibinfo{person}{Ning Cheng}, \bibinfo{person}{Xiaobin Wang},
+  \bibinfo{person}{Xin Zhang}, \bibinfo{person}{Shen Huang},
+  \bibinfo{person}{Pengjun Xie}, \bibinfo{person}{Jinan Xu},
+  \bibinfo{person}{Yufeng Chen}, \bibinfo{person}{Meishan Zhang},
+  \bibinfo{person}{Yong Jiang}, {and} \bibinfo{person}{Wenjuan Han}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{ChatIE}: Zero-shot information extraction via
+  chatting with {ChatGPT}}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2302.10205}}
+  (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Xu, Wang, Liu, Zeng, Chang, and Sui}{Xu
+  et~al\mbox{.}}{2022}]%
+        {xu-etal-2022-two}
+\bibfield{author}{\bibinfo{person}{Runxin Xu}, \bibinfo{person}{Peiyi Wang},
+  \bibinfo{person}{Tianyu Liu}, \bibinfo{person}{Shuang Zeng},
+  \bibinfo{person}{Baobao Chang}, {and} \bibinfo{person}{Zhifang Sui}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{A two-stream AMR-enhanced model for document-level
+  event argument extraction}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2022 Conference of the North American Chapter of the Association for
+  Computational Linguistics: Human Language Technologies (NAACL-HLT)}}.
+  \bibinfo{pages}{5025--5036}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zhang, Zhang, Wang, Li, Tan, and Liang}{Zhang
+  et~al\mbox{.}}{2024}]%
+        {zhang-etal-2024-hyperspherical}
+\bibfield{author}{\bibinfo{person}{Guangjun Zhang}, \bibinfo{person}{Hu Zhang},
+  \bibinfo{person}{YuJie Wang}, \bibinfo{person}{Ru Li},
+  \bibinfo{person}{Hongye Tan}, {and} \bibinfo{person}{Jiye Liang}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Hyperspherical multi-prototype with optimal
+  transport for event argument extraction}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 62nd Annual Meeting of the
+  Association for Computational Linguistics (ACL)}}.
+  \bibinfo{pages}{9271--9284}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zhou, Qian, Feng, Hui, Zhu, and Mao}{Zhou
+  et~al\mbox{.}}{2024}]%
+        {zhou2024llms}
+\bibfield{author}{\bibinfo{person}{Hanzhang Zhou}, \bibinfo{person}{Junlang
+  Qian}, \bibinfo{person}{Zijian Feng}, \bibinfo{person}{Lu Hui},
+  \bibinfo{person}{Zixiao Zhu}, {and} \bibinfo{person}{Kezhi Mao}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{LLM}s learn task heuristics from demonstrations: A
+  heuristic-driven prompting strategy for document-level event argument
+  extraction}. In \bibinfo{booktitle}{\emph{Proceedings of the 62nd Annual
+  Meeting of the Association for Computational Linguistics (ACL)}}.
+  \bibinfo{pages}{11972--11990}.
+\newblock
+
+
+\end{thebibliography}

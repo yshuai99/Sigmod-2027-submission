@@ -1,0 +1,373 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{array}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{Bib\TeX}}}
+
+\title[DRER Supplementary Material]{Supplementary Material for ``Decide Before Extract: Dual-Stream Role Existence Reasoning for Argument Absence in EAE''}
+
+\begin{document}
+
+\maketitle
+
+\section{Overview}
+
+This supplementary material provides additional experimental details for DRER. It complements the main paper with dataset and metric descriptions, baseline descriptions, implementation settings, and detailed analysis experiments. The supplementary results focus on two evaluation views: role-existence identification, which measures whether a model correctly decides whether each role has an argument, and argument-span extraction, which measures whether the predicted argument span and role label match the gold annotation.
+
+\section{Datasets and Evaluation Metrics}
+
+Experiments are conducted on three document-level event argument extraction datasets: RAMS \cite{ebner-etal-2020-multi}, WikiEvents \cite{li-etal-2021-document}, and OEE-CFC \cite{wan-etal-2024-oee}. These datasets cover different domains, document lengths, event-type inventories, role inventories, and argument-absence distributions, providing complementary testbeds for document-level extraction and role-existence reasoning.
+
+RAMS is a widely used English-language news benchmark for document-level event argument extraction. It contains 9,124 documents, 139 event types, 65 argument roles, and 21,237 arguments. Its main challenges lie in fine-grained event types, a large role inventory, and cross-sentence argument distribution, which require models to integrate evidence across sentences and recall roles with true arguments. WikiEvents is a document-level event extraction dataset built from Wikipedia and related event documents. It contains 246 documents, 50 event types, 59 argument roles, 3,951 events, and 5,536 arguments. Compared with RAMS, WikiEvents contains longer documents, with about 771 words and 25 sentences per document on average. Its test set also has an argument-absence rate of 69.39\%. OEE-CFC is a document-level event extraction dataset based on financial commentary articles. Compared with general news or Wikipedia-based corpora, OEE-CFC is more domain-specific, and its event expressions often depend on financial concepts, policy background, and cross-sentence logical relations. It contains 4,253 documents, 21 argument roles, 17,469 events, and 44,714 arguments. Its test-set argument-absence rate reaches 92.97\%, indicating that most candidate roles do not have arguments in specific event instances. This places higher demands on role-argument existence judgment.
+
+
+\begin{table}[t]
+\centering
+\caption{Dataset statistics used in the experiments.}
+\label{tab:dataset_statistics}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Dataset} & \textbf{Docs.} & \textbf{Event Types} & \textbf{Roles} & \textbf{Events} & \textbf{Args.} \\
+\midrule
+RAMS & 9,124 & 139 & 65 & -- & 21,237 \\
+WikiEvents & 246 & 50 & 59 & 3,951 & 5,536 \\
+OEE-CFC & 4,253 & -- & 21 & 17,469 & 44,714 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Evaluation is conducted from two perspectives: \textbf{role-existence identification} and \textbf{argument-span extraction}. For role-existence identification, a role is labeled as positive if it has a gold argument and negative otherwise; a prediction is positive if the model outputs at least one span for the role and negative otherwise. Exist-F1 and Absent-F1 measure performance on roles with and without gold arguments, respectively. For argument-span extraction, following \citet{wan-etal-2025-epig}, Argument Identification F1 (Arg-I) and Argument Classification F1 (Arg-C) are used. Arg-I requires the predicted span to exactly match the gold span, while Arg-C further requires the predicted role label to match the gold annotation.
+
+\section{Implementation Settings and Baselines}
+
+For hyperparameter settings, the learning rate is set to $5\mathrm{e}{-5}$, the weight decay coefficient to 0.01, Adam $\epsilon$ to $1\mathrm{e}{-8}$, the maximum context encoding length to 500, the batch size to 4, and the number of training steps to 10,000. The NPMI pruning threshold is set to 0.1, the historical-state retention coefficient to 0.8, and the overall evidence-injection strength to 1. All other experimental settings follow \citet{ma-etal-2022-prompt}.
+
+To comprehensively evaluate DRER, a broad set of recent strong baselines is compared, mainly including PLM-based supervised methods and LLM-based methods. PLM-based methods rely on the encoding ability of pre-trained language models and learn document and role representations through supervised training to improve span prediction. LLM-based methods mainly use the reasoning ability of large language models for argument-span extraction. Four LLM-based event argument extraction methods are adapted and standardized to examine the ability of large language models to perform role-argument existence identification and argument-span extraction without parameter updates. Detailed descriptions of the baseline methods are provided in Table~\ref{benchmethod}.
+
+\begin{table}[t]
+\centering
+\caption{Descriptions of baseline methods.}
+\label{benchmethod}
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{p{0.22\linewidth}p{0.64\linewidth}}
+\toprule
+\makecell[c]{\textbf{Method}} & \makecell[c]{\textbf{Method Description}}\\
+\midrule
+PAIE (2022) \cite{ma-etal-2022-prompt} & Proposes a role-based span prediction framework for event argument extraction, where role representations are used to select the start and end positions of argument spans in a document.\\
+\midrule
+TSAR (2022) \cite{xu-etal-2022-two} & Uses a global encoder to capture cross-sentence semantic relations and a local encoder to focus on event-related semantics within specific sentences.\\
+\midrule
+SCPRG (2023) \cite{liu-etal-2023-enhancing-document} & Combines contextual clue integration with inter-role correlation modeling to improve document-level argument classification.\\
+\midrule
+TabEAE (2023) \cite{he-etal-2023-revisiting} & Formulates event argument extraction as table filling and uses a non-autoregressive generation framework to extract arguments of multiple events in parallel.\\
+\midrule
+EDGE (2023) \cite{li-etal-2023-intra} & Models intra-event role dependencies with a dense event graph and constructs inter-event dependencies by retrieving similar events.\\
+\midrule
+HMPEAE (2024) \cite{zhang-etal-2024-hyperspherical} & Aligns predicted spans with role prototypes in hyperspherical space to improve the discriminability of role-aware argument representations.\\
+\midrule
+DEEIA (2024) \cite{liu-etal-2024-beyond-single} & Uses learnable guiding matrices and trigger- and argument-aware attention to capture intra- and inter-event semantic relations.\\
+\midrule
+EPIG (2025) \cite{wan-etal-2025-epig} & Constructs an event pattern-instance graph to jointly model schema-level role dependencies, instance-level argument associations, and pattern-instance alignments.\\
+\midrule
+ASG (2025) \cite{ding-etal-2025-fusion} & Unifies prediction and generation in a single encoder--decoder framework, combining span prediction and sequence generation for argument extraction.\\
+\midrule
+GAEF (2025) \cite{lin-etal-2025-generation} & Generates role-knowledge embeddings with a BART-based module and injects them into a RoBERTa classifier through cross-attention.\\
+\midrule
+ChatIE (2023) \cite{wei-etal-2023-chatie} & Decomposes zero-shot event extraction into event-type recognition and multi-turn QA-based argument extraction. It is used as a multi-turn QA-based LLM event argument extraction baseline.\\
+\midrule
+HD-LoA (2024) \cite{zhou2024llms} & Uses task heuristics and Link-of-Analogy prompting to identify candidate arguments and reevaluate them with large language models. It is used as an in-context heuristic-analogy LLM event argument extraction baseline.\\
+\midrule
+GoLLIE (2024) \cite{sainz-etal-2024-gollie} & Represents extraction schemas as Python classes with explicit annotation guidelines for structured extraction under given schemas. It is used as a role-annotation-guideline-based LLM event argument extraction baseline.\\
+\midrule
+ReGen (2025) \cite{sharif-etal-2025-regen} & Uses task instructions, document text, and natural-language role questions with chain-of-thought prompting to extract arguments. It is used as a chain-of-thought-reasoning-based LLM event argument extraction baseline.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because the original input formats, output formats, and evaluation settings of the above LLM-based baselines are not fully consistent, a unified LLM evaluation setting is built based on the input format and evaluation process used by HD-LoA for document-level event argument extraction. Specifically, each LLM is provided with the document text, event type, trigger, and role set, and is required to output structured role--argument results. Under this unified framework, the original prompting process, reasoning mechanism, and template structure of each method are preserved, and only the input and output interfaces are adapted. All LLM-based baselines use the same large language model backend, DeepSeek-V4-Flash (abbreviated as DS-V4-Flash in the tables), to ensure comparability among LLM-based methods and between LLM-based and PLM-based methods.
+
+\subsection{Main Results}
+\subsubsection{Role Argument Existence Identification}
+
+Table~\ref{tab:existence_results} reports the role-argument existence identification results of different methods on RAMS, WikiEvents, and OEE-CFC. Overall, DRER achieves strong and stable performance across all three datasets. First, DRER obtains the best Exist-F1 on all three datasets, indicating that it can more accurately identify roles in the argument-existence state and thereby reduce missed argument predictions. Second, DRER also performs strongly in identifying roles in the argument-absence state, thereby suppressing spurious argument predictions. Specifically, on WikiEvents and OEE-CFC, where the proportion of argument-absent roles is high, DRER obtains the best Absent-F1; on RAMS, where the proportion of argument-absent roles is lower, DRER ranks second in Absent-F1 but achieves a much better balance between Exist-F1 and Absent-F1 than GoLLIE, the LLM-based model with the best Absent-F1 on RAMS.
+
+Overall, these results validate the effectiveness of explicitly modeling role discrimination states for determining whether a role has a corresponding argument, and provide a more reliable basis for subsequent conditional argument extraction.
+
+\begin{table*}[t]
+\centering
+\caption{Role argument-existence identification results of different models on three datasets. Exist and Absent denote Exist-F1 and Absent-F1, respectively.}
+\label{tab:existence_results}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lllcccccc}
+\toprule
+\multirow{2}{*}{\textbf{Paradigm}} & \multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{PLM}} & \multicolumn{2}{c}{\textbf{RAMS}} & \multicolumn{2}{c}{\textbf{WikiEvents}} & \multicolumn{2}{c}{\textbf{OEE-CFC}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & & & \textbf{Exist} & \textbf{Absent} & \textbf{Exist} & \textbf{Absent} & \textbf{Exist} & \textbf{Absent} \\
+\midrule
+\multirow{4}{*}{LLM-Based} & ChatIE & DS-V4-Flash & 70.6 & 71.2 & 68.8 & 82.1 & 64.4 & 91.3 \\
+ & HD-LoA & DS-V4-Flash & 76.4 & 74.2 & 68.3 & 81.0 & 56.3 & 90.6 \\
+ & GoLLIE & DS-V4-Flash & 70.5 & \textbf{78.0} & 66.3 & 73.1 & 58.2 & 92.2 \\
+ & ReGen & DS-V4-Flash & 69.9 & 70.1 & 60.7 & 69.2 & 58.4 & 92.5 \\
+\midrule
+\multirow{5}{*}{PLM-Based} & PAIE & BART & 84.0 & 73.9 & 78.9 & 90.8 & 81.5 & 96.6 \\
+ & TabEAE & RoBERTa & 80.2 & 72.8 & 77.7 & 90.5 & 82.4 & 97.6 \\
+ & HMPEAE & RoBERTa & 80.5 & 73.3 & 77.7 & 90.3 & 83.1 & 97.5 \\
+ & DEEIA & RoBERTa & 78.0 & 74.9 & 70.6 & 90.5 & 73.7 & 96.7 \\
+\cmidrule(lr){2-9}
+ & \textbf{DRER} & BART & \textbf{84.6} & 76.7 & \textbf{81.6} & \textbf{92.0} & \textbf{84.2} & \textbf{98.1} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsubsection{Argument Span Extraction}
+
+Based on the above role-existence identification results, Tables~\ref{tab:span_results_rams_wikievents} and \ref{tab:span_results_oeecfc} further report the document-level event argument extraction performance of different models on the three datasets.
+
+As shown in Tables~\ref{tab:span_results_rams_wikievents} and \ref{tab:span_results_oeecfc}, DRER also achieves strong argument-span extraction performance, with Arg-C scores of 52.3\%, 67.4\%, and 69.4\% on the three datasets, respectively. These results indicate that explicit role-existence reasoning benefits final argument localization and classification. The improvements can be explained from the following aspects.
+
+\begin{table*}[t]
+\centering
+\caption{Argument extraction results of different models on RAMS and WikiEvents. Results marked with $*$ are reproduced using public code; results marked with $\#$ are from \citet{liu-etal-2024-beyond-single}.}
+\label{tab:span_results_rams_wikievents}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllcccc}
+\toprule
+\multirow{2}{*}{\textbf{Paradigm}} & \multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{PLM}} & \multicolumn{2}{c}{\textbf{RAMS}} & \multicolumn{2}{c}{\textbf{WikiEvents}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & & & \textbf{Arg-I} & \textbf{Arg-C} & \textbf{Arg-I} & \textbf{Arg-C} \\
+\midrule
+\multirow{4}{*}{LLM-Based} & ChatIE & DS-V4-Flash & 48.3 & 41.7 & 31.3 & 29.2 \\
+ & HD-LoA & DS-V4-Flash & 53.3 & 47.3 & 26.5 & 25.1 \\
+ & GoLLIE & DS-V4-Flash & 43.7 & 38.1 & 31.4 & 29.3 \\
+ & ReGen & DS-V4-Flash & 47.2 & 41.1 & 22.3 & 20.9 \\
+\midrule
+\multirow{11}{*}{PLM-Based} & PAIE & BART & 54.7 & 49.5 & 68.9 & 63.4 \\
+ & TSAR & BERT & -- & 48.1 & 70.8 & 65.6 \\
+ & SCPRG$^{\#}$ & BART & 53.9 & 48.9 & 70.1 & 65.8 \\
+ & TabEAE$^{*}$ & RoBERTa & 54.9 & 50.4 & 68.7 & 64.4 \\
+ & EDGE & BART & 55.2 & 49.7 & 68.2 & 62.8 \\
+ & HMPEAE$^{*}$ & RoBERTa & 55.0 & 50.2 & 69.4 & 64.7 \\
+ & DEEIA$^{*}$ & RoBERTa & 54.7 & 50.1 & 66.1 & 61.2 \\
+ & EPIG & BART & 56.7 & 52.1 & \textbf{72.0} & 66.3 \\
+ & ASG & BART & 53.5 & 48.4 & 68.7 & 63.3 \\
+ & GAEF & BART & 56.8 & 50.0 & 70.1 & 64.1 \\
+\cmidrule(lr){2-7}
+ & \textbf{DRER} & BART & \textbf{57.4} & \textbf{52.3} & 71.3 & \textbf{67.4} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Argument extraction results of different models on OEE-CFC. All results are reproduced.}
+\label{tab:span_results_oeecfc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllcc}
+\toprule
+\textbf{Paradigm} & \textbf{Model} & \textbf{PLM} & \textbf{Arg-I} & \textbf{Arg-C} \\
+\midrule
+\multirow{4}{*}{LLM-Based} & ChatIE & DS-V4-Flash & 61.4 & 50.6 \\
+ & HD-LoA & DS-V4-Flash & 51.3 & 43.7 \\
+ & GoLLIE & DS-V4-Flash & 44.9 & 36.4 \\
+ & ReGen & DS-V4-Flash & 54.6 & 43.0 \\
+\midrule
+\multirow{6}{*}{PLM-Based} & PAIE & BART & 70.0 & 66.4 \\
+ & TabEAE & RoBERTa & 71.0 & 66.5 \\
+ & HMPEAE & RoBERTa & 71.8 & 65.6 \\
+ & DEEIA & RoBERTa & 56.9 & 53.7 \\
+ & EPIG & BART & 60.3 & 53.5 \\
+\cmidrule(lr){2-5}
+ & \textbf{DRER} & BART & \textbf{72.1} & \textbf{69.4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Discrimination-state-guided conditional argument extraction.} As indicated by the role-existence results, DRER obtains the best Exist-F1 on all three datasets, the best Absent-F1 on WikiEvents and OEE-CFC, and the second-best Absent-F1 on RAMS. This indicates that explicit modeling of role discrimination states enables the model to accurately identify both argument-absent roles and argument-existence roles, laying a solid foundation for suppressing spurious argument predictions and missed argument predictions. These results provide direct support for conditional span prediction: instead of performing span prediction indiscriminately for all roles, the model first uses role discrimination states to determine whether the current role is an argument-absent role, and then performs span prediction only for argument-existence roles. This strategy reduces spurious argument predictions caused by allowing roles in the argument-absence state to participate in span prediction, and also reduces missed argument predictions for roles in the argument-existence state caused by overly high null-position scores during span extraction. In contrast, existing PLM-based methods usually couple ``whether to extract'' and ``where to extract'' within the same set of span scores, so the argument-existence/argument-absence status of a role can only be indirectly expressed through competition between the null position and non-null spans. Some LLM-based methods can also obtain relatively high Absent-F1, but their Exist-F1 drops substantially, indicating that they tend to output null predictions and thus miss spans for argument-existence roles.
+
+\textbf{Role discrimination and transition state initialization under multi-level priors.} DRER introduces prior constraints from three levels: event schema, document instance, and role relations. These priors cover role occurrence tendencies, document--role matching, and conditional dependencies between roles, thereby injecting prior knowledge during model training and improving the model's ability to learn role discrimination states and role transition states. The ablation experiments in Section~\ref{sec:prior-ablation} show that removing any prior leads to a significant decrease in Arg-C: 0.6 percentage points for the schema prior, 1.1 percentage points for the instance prior, and 1.2 percentage points for the role-transition-state prior. This demonstrates that multi-source prior information provides effective support for constructing role discrimination and transition states and for final conditional argument extraction.
+
+\textbf{Semantic representation enhancement and discrimination state calibration.} DRER further improves role semantic modeling and the judgment of role argument-existence/argument-absence through role semantic enhancement and discrimination-state calibration. Specifically, the \textbf{Dual-State Regulated Semantic Enhancement} strategy uses role discrimination states to control the retention of each role's historical semantics and uses role transition states to regulate the injection strength of neighboring role semantics. In this way, role representations can integrate cues about their own argument-existence/argument-absence status and structural information from related roles, resulting in more comprehensive role representations. The \textbf{Text-Structure Fusion State Calibration} strategy writes textual discrimination evidence derived from span boundary scores and structural discrimination evidence derived from the role state propagation graph back into role discrimination states, enabling the model to continuously calibrate whether each role has an argument. The ablation experiments in Section~\ref{sec:strategy-ablation} show that removing role semantic enhancement and discrimination-state calibration reduces Arg-C by 1.0 and 1.7 percentage points, respectively, and removing both causes the most obvious performance drop. This indicates that the two strategies support final argument extraction from the perspectives of role representation learning and role discrimination-state calibration, respectively.
+
+\textbf{Semantic-state information interaction.} The performance gain of DRER does not come from a simple combination of role semantic enhancement and discrimination-state calibration, but from multi-path information interaction between them. Specifically, the first path, \textbf{Role Discrimination State-Guided Self-Semantic Update (DSGU)}, regulates role self-semantic updating through a discrimination-state gating mechanism, allowing roles with high argument-existence probability to retain more historical semantic information while weakening noisy semantic influence from roles with low argument-existence probability; this enriches the discrimination awareness of role representations. The second path, \textbf{Role Transition State-Regulated Neighborhood Semantic Aggregation (TNSA)}, uses role transition states to regulate the injection strength of neighboring role semantics, allowing the target role to selectively absorb semantic information from neighboring roles and filter irrelevant noise; this enriches the structural awareness of role representations. The third path, \textbf{Span-Boundary-Score-based Span-to-State Evidence Extraction (SSEE)}, converts span boundary scores into textual discrimination evidence and writes this evidence back into discrimination states, so that span prediction results not only serve argument localization but also directly participate in role discrimination-state calibration, thereby enhancing the textual-evidence awareness of discrimination states. The ablation experiments in Section~\ref{sec:path-ablation} show that removing these three paths reduces Arg-C by 0.4, 0.9, and 1.1 percentage points, respectively. These results verify that the advantage of DRER does not rely on a single information source, but arises from collaborative interaction among role representations, structural state propagation, and textual span evidence.
+
+\section{Analysis}
+
+To identify the key factors that affect document-level event argument extraction, a series of analysis experiments are conducted on the OEE-CFC dataset. These experiments include ablations of discrimination-state and role-transition-state initialization, ablations of semantic representation enhancement and discrimination-state calibration strategies, ablations of semantic-state interaction paths, an analysis of the number of iterative reasoning rounds, and an analysis of key hyperparameter settings.
+
+\subsection{Role-State Initialization Ablation}
+\label{sec:prior-ablation}
+
+This subsection examines whether the prior information introduced during model initialization is necessary. Three priors are considered in two groups: the schema and instance priors used for discrimination-state initialization, and the role-transition-state prior for modeling dependencies between roles. Rows 2--4 in Table~\ref{tab:prior_ablation} correspond to removing the schema prior, the instance prior, and the role-transition prior, respectively. When one prior is removed, the remaining priors are preserved. Therefore, this group of experiments measures how model performance changes when the corresponding prior guidance is absent. Specifically, each removed prior is replaced with a randomly initialized learnable parameter, so that the overall model workflow remains structurally consistent.
+
+\begin{table}[t]
+\centering
+\caption{Ablation results of DRER on discrimination-state and role-transition-state initialization.}
+\label{tab:prior_ablation}
+\begin{tabular}{clcc}
+\toprule
+\textbf{No.} & \textbf{Prior Ablation} & \textbf{Arg-I} & \textbf{Arg-C} \\
+\midrule
+1 & \textbf{DRER} & \textbf{72.1} & \textbf{69.4} \\
+2 & w/o Schema prior & 71.6 & 68.8 \\
+3 & w/o Instance prior & 71.1 & 68.3 \\
+4 & w/o Role transition prior & 70.8 & 68.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:prior_ablation}, removing any type of prior leads to a performance drop, indicating that these priors are effective for both model initialization and subsequent event argument extraction. After removing the schema prior (Row 2), Arg-C decreases from 69.4\% to 68.8\%, a drop of 0.6 percentage points. This shows that historical role-occurrence patterns associated with each event type provide useful schema-level constraints for role discrimination states. Without this prior, the model can still rely on instance-level textual evidence and the subsequent propagation process, but its initial state lacks event-schema-level constraints, which weakens the stability of later role-representation updates and span prediction.
+
+After removing the instance prior (Row 3), model performance decreases further, with Arg-C dropping to 68.3\%, a decrease of 1.1 percentage points from the full model. This result indicates that statistical priors from the event schema alone are insufficient for accurately determining whether a role actually has an argument in the current document. The instance prior, namely role-document matching information, introduces document-specific contextual semantic evidence into the initial role discrimination state. Without this information, the connection between the initial role discrimination state and the current document becomes weaker, which in turn weakens role representation construction and final span prediction.
+
+Compared with the above two priors, removing the role-transition-state prior (Row 4) causes a larger degradation, reducing Arg-C to 68.2\%, a decrease of 1.2 percentage points from the full model. This suggests that the role-transition-state prior not only provides constraints between roles, but also characterizes how a source role affects the discrimination state of a target role differently when the source role is in the ``argument-existence'' or ``argument-absence'' state. If the role-transition state is replaced by a randomly initialized parameter, the model still preserves the role propagation structure, but the state influence mechanism lacks reliable initialization. As a result, both the Dual-State Regulated Semantic Enhancement strategy and the Text-Structure Fusion State Calibration strategy become less effective, ultimately degrading argument extraction performance.
+
+Overall, the three types of priors provide useful information from different perspectives. The schema prior captures role occurrence tendencies at the event-type level, the instance prior provides document-specific textual evidence, and the role-transition prior captures structural dependencies between roles. These priors jointly contribute to the initial discrimination states and the subsequent state propagation process, allowing the model to form a more reliable basis for role discrimination at the early stage of reasoning and to continuously calibrate it through multi-round iteration. This group of ablation results verifies the necessity of the schema-instance-relation priors in DRER.
+
+\subsection{Semantic Enhancement and State Calibration Ablation}
+\label{sec:strategy-ablation}
+
+Following the prior-initialization analysis above, this subsection further analyzes the effects of two core strategies on model performance: Dual-State Regulated Semantic Enhancement (DRSE) and Text-Structure Fusion State Calibration (TSFC). The results are shown in Table~\ref{tab:strategy_ablation}.
+
+Row 2 removes DRSE. In this setting, the model no longer uses role discrimination states and role transition states to regulate role semantic representations. The role representations therefore degenerate into static role representations the same as those in the PAIE baseline. However, the model can still update role discrimination states according to textual discrimination evidence from span boundary scores and structural evidence from role transition states, and it can still use the updated states to control the final extraction decision.
+
+Row 3 removes TSFC, which is used to examine the effect of removing text-structure fusion state calibration. In this setting, DRSE is retained. Role representations can still use role discrimination states to regulate their own semantics and use role transition states to control the aggregation weight of neighboring role semantics. Meanwhile, role transition states still participate in semantic enhancement in the same way as in the full model. The difference is that role discrimination states no longer receive explicit writeback from textual discrimination evidence and structural discrimination evidence. Thus, in later iterations, they lack dynamic calibration driven by evidence from the current document. This setting degenerates into a semantic enhancement method that relies only on the initial prior states and lacks the evidence-driven iterative calibration process provided by TSFC.
+
+Row 4 removes both DRSE and TSFC. In this setting, the model no longer uses role discrimination states and role transition states to enhance role semantic representations, nor does it perform iterative state calibration through text-structure fusion. This setting is not exactly equivalent to PAIE. Although it retains the role discrimination states and the final extraction decision controlled by them, these states are only initialized at the beginning and indirectly optimized through the task loss. They no longer receive explicit calibration from textual and structural evidence in the current iteration. Therefore, this setting can be viewed as a basic role-based span selection model with a static role discrimination decision.
+
+\begin{table}[t]
+\centering
+\caption{Ablation results of DRER on semantic representation enhancement and discrimination-state calibration.}
+\label{tab:strategy_ablation}
+\begin{tabular}{clcc}
+\toprule
+\textbf{No.} & \textbf{DRSE \& TSFC Ablation} & \textbf{Arg-I} & \textbf{Arg-C} \\
+\midrule
+\textbf{1} & \textbf{DRER} & \textbf{72.1} & \textbf{69.4} \\
+2 & w/o DRSE & 71.3 & 68.4 \\
+3 & w/o TSFC & 70.8 & 67.7 \\
+4 & w/o DRSE \& TSFC & 70.3 & 67.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:strategy_ablation}, removing either core strategy reduces both Arg-I and Arg-C, demonstrating the importance of both DRSE and TSFC for argument extraction. When DRSE is removed, Arg-C decreases from 69.4\% to 68.4\%, a drop of 1.0 percentage points. This indicates that role discrimination states and role transition states should not be used only for the final decision of whether a role is in the argument-existence or argument-absence state; they also provide useful signals for constructing role semantic representations. Without DRSE, role representations degenerate into basic role representations derived from the role prompts and document encoding, without state-guided self-semantic updating or transition-regulated neighborhood aggregation. As a result, the model can no longer use the previous-round role discrimination state to refine the target role representation, nor can it selectively aggregate semantics from structurally related neighboring roles through role transition states. Consequently, both span localization and role-aware argument extraction are affected.
+
+
+When TSFC is removed, Arg-C further drops to 67.7\%, a decrease of 1.7 percentage points relative to the full model and larger than the drop caused by removing DRSE. This result suggests that relying only on initial role discrimination states and role transition states for role semantic enhancement is still insufficient. The judgment of whether a role is in the argument-existence or argument-absence state needs to continuously absorb textual evidence and information from neighboring roles during iterative reasoning. Without TSFC, role discrimination states no longer receive explicit writeback from textual discrimination evidence derived from span boundary scores or structural discrimination evidence derived from role transition states. Instead, they mainly rely on the prior states formed during initialization and are indirectly optimized by the task loss. As a result, the model lacks evidence-driven iterative calibration for the ``whether to extract'' decision, which further weakens final argument extraction.
+
+When DRSE and TSFC are removed simultaneously, the performance drops most substantially, with Arg-C decreasing to 67.1\%, a drop of 2.3 percentage points. Compared with the full model, this setting can neither use role discrimination states and role transition states to enhance role semantic representations, nor dynamically calibrate discrimination states through text-structure fusion. It therefore loses the closed-loop interaction between discrimination states and semantic representations. These results indicate that the performance gain of DRER does not come from a single isolated strategy, but from collaborative modeling between role semantic construction and role discrimination-state calibration.
+
+\subsection{Ablation of Semantic-State Interaction Paths}
+\label{sec:path-ablation}
+
+The previous subsection validates the effectiveness of DRSE and TSFC at the strategy level. To further analyze how the semantic stream interacts with the state stream, this subsection conducts a more fine-grained ablation study on three key information interaction paths in the model. Specifically, the following paths are removed: (i) the Role Discrimination State-Guided Self-Semantic Update (DSGU) path, (ii) the Role Transition State-Regulated Neighborhood Semantic Aggregation (TNSA) path, and (iii) the Span-Boundary-Score-based Span-to-State Evidence Extraction (SSEE) path.
+
+Table~\ref{tab:path_ablation} reports the ablation results of the three semantic-state interaction paths. Row 1 corresponds to the full DRER model. Row 2 removes DSGU, where the model no longer uses the previous-round role discrimination state to regulate the update of a role's own semantic representation, causing the role representation to lose direct guidance from the discrimination state. Row 3 removes TNSA, where the model no longer selectively aggregates neighboring role semantics according to role transition states and neighboring role discrimination states, thereby weakening the target role representation's ability to incorporate complementary information from structurally related neighboring roles. Row 4 removes SSEE, meaning that the model no longer converts span boundary scores into textual discrimination evidence and writes this evidence back into role discrimination states. Consequently, role discrimination states cannot be directly calibrated by span prediction information from the current document.
+
+\begin{table}[t]
+\centering
+\caption{Ablation results of DRER on semantic-state interaction paths.}
+\label{tab:path_ablation}
+\begin{tabular}{clcc}
+\toprule
+\textbf{No.} & \textbf{Interaction Path Ablation} & \textbf{Arg-I} & \textbf{Arg-C} \\
+\midrule
+\textbf{1} & \textbf{DRER} & \textbf{72.1} & \textbf{69.4} \\
+2 & w/o DSGU & 71.6 & 69.0 \\
+3 & w/o TNSA & 71.2 & 68.5 \\
+4 & w/o SSEE & 70.9 & 68.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:path_ablation}, removing any interaction path causes a performance drop. This indicates that effective collaboration between semantic information and state information is not achieved by a single path, but depends on multiple information paths working together. First, after DSGU is removed (Row 2), Arg-C decreases from 69.4\% to 69.0\%, a drop of 0.4 percentage points. This result shows that the role discrimination state is not only useful for the final decision of whether a role should enter argument extraction, but can also guide intermediate role representation construction. DRER uses the previous-round role discrimination state to gate a role's historical semantics, so that roles with higher argument-existence probability preserve more contextual semantic information, while roles with higher argument-absence probability reduce the influence of historical semantics on later representation updating and argument extraction. Without DSGU, role self-semantic updating is no longer regulated by the discrimination state, making role representations less aware of their own discrimination states and thereby affecting model performance.
+
+Second, after TNSA is removed (Row 3), model performance decreases further, with Arg-C dropping to 68.5\%, a decrease of 0.9 percentage points from the full model. This result indicates that role semantic representations should not be updated using only each role's own information; they also need complementary semantics from neighboring roles. TNSA uses role transition states to characterize the positive support of a neighboring role for the target role, and combines this support with the neighboring role's own discrimination state to control the aggregation weight of neighborhood semantics. Without this path, the model cannot exploit state dependencies between roles to enhance target role representations. Each role can only rely on its own information during semantic modeling, which reduces the model's ability to utilize role associations in complex event schemas.
+
+Finally, after SSEE is removed (Row 4), Arg-C decreases to 68.3\%, a drop of 1.1 percentage points. This shows that span prediction results should not only serve final argument extraction, but should also be converted back into textual evidence for role discrimination states. DRER compares the null-position score with the best non-null span score, maps span matching information in the current document into textual discrimination evidence, and writes it back into the role discrimination state. Without SSEE, role discrimination states cannot directly receive information from current span boundary scores. They can only rely on the previous-round discrimination state and structural discrimination evidence for updating, which weakens the model's ability to revise the ``whether to extract'' decision according to the current document semantics. This demonstrates that span-boundary-score-based textual evidence feedback is a key path in iterative role discrimination-state calibration.
+
+In summary, DSGU, TNSA, and SSEE correspond to three different types of interaction: state information guiding role self-semantics, role state dependencies supplementing semantic representations, and textual span evidence calibrating role discrimination states. These three paths connect semantic modeling and state calibration from different directions. DSGU implements the regulation of role self-semantic updating by discrimination states, TNSA introduces inter-role state information to enhance semantic representations, and SSEE writes span evidence from the semantic stream back into discrimination states. The ablation results show that the performance gain of DRER comes from multi-path collaboration between role semantic representations and state information.
+
+\subsection{Analysis of the Number of Iterative Rounds}
+
+DRER performs multi-round iterative updates over role semantic representations and structural information, including role discrimination states and role transition states. Specifically, role discrimination states and role transition states are updated and propagated across rounds, enabling role semantic representations and structural information to repeatedly interact with and calibrate each other. To analyze the effect of the number of iterative rounds on model performance, different values of the iteration number $T$ are evaluated on the OEE-CFC dataset, and the resulting extraction performance is compared. Specifically, when $T=1$, the model performs only one round of role representation updating and discrimination-state calibration. When $T>1$, the role discrimination states obtained in the previous round are fed into the next iteration to guide role semantic representation updating and subsequent state updating. All other experimental settings are kept unchanged. The results are shown in Fig.~\ref{fig:redr-iteration} and Table~\ref{tab:iteration_analysis}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/redr-graph3.pdf}
+    \caption{Performance of DRER with different numbers of iterations.}
+    \label{fig:redr-iteration}
+\end{figure}
+
+
+\begin{table}[t]
+\centering
+\caption{Performance of DRER with different numbers of iterative rounds.}
+\label{tab:iteration_analysis}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Number of Iterations} & \textbf{Arg-I} & \textbf{Arg-C} \\
+\midrule
+1 & 70.7 & 67.7 \\
+2 & 71.6 & 68.6 \\
+\textbf{3} & \textbf{72.1} & \textbf{69.4} \\
+4 & 72.1 & 69.1 \\
+5 & 71.6 & 68.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Fig.~\ref{fig:redr-iteration} and Table~\ref{tab:iteration_analysis}, model performance continuously improves as the number of iterations increases from 1 to 3. When $T=1$, the model performs only a single round of state updating, and there is insufficient cross-round feedback between role discrimination states and role semantic representations. As a result, Arg-C is only 67.7\%. When the number of iterations increases to 2, Arg-C improves to 68.6\%, a gain of 0.9 percentage points, indicating that feeding the previous-round discrimination states into subsequent role representation construction can further enhance the model's ability to judge the argument-existence state of a role and identify the corresponding span. When $T=3$, the model achieves the best performance, with Arg-I and Arg-C reaching 72.1\% and 69.4\%, respectively. This shows that a proper number of iterative rounds can promote continuous calibration among role semantic representations, structural information, and previous-round discrimination results.
+
+Further observation shows that when the number of iterations continues to increase to 4 or 5, model performance no longer improves and instead slightly decreases. This indicates that additional iterations do not necessarily improve the learned states. Excessive iteration may cause role discrimination states to gradually converge during propagation, weakening the distinction between different roles. Meanwhile, state propagation and textual evidence writeback may accumulate additional noise over multiple rounds, thereby interfering with the judgment of whether some roles are in the argument-existence or argument-absence state. Therefore, an overly deep iterative process may lead to over-smoothing or noise accumulation.
+
+Overall, this experiment verifies the effectiveness of the multi-round iterative mechanism. A single iteration is insufficient for fully modeling the interaction between role semantic representations and structural information. In contrast, an appropriate number of iterations enables the model to gradually correct biases in the initial states and form more stable collaboration between role semantics and structural information. Therefore, $T=3$ is used as the default setting, which balances sufficient interaction and noise accumulation.
+
+\subsection{Analysis of extraction threshold}
+
+In the final argument extraction stage, the model determines whether a role should be activated according to the argument-existence probability in its final discrimination state. Specifically, let the final argument-existence probability of role $r_i$ be $p_{i,+}^{(T)}$. If $p_{i,+}^{(T)}>\theta$, the model considers role $r_i$ to have an argument in the current event and further performs conditional span prediction. Otherwise, the role is regarded as argument-absent, and no corresponding argument is output. Here, $\theta$ is the final threshold for conditional argument extraction. To analyze the effect of this threshold on model performance, DRER is evaluated under different values of $\theta$. The results are shown in Table~\ref{tab:threshold_analysis}.
+
+\begin{table}[t]
+\centering
+\caption{Performance of DRER under different key hyperparameter settings.}
+\label{tab:threshold_analysis}
+\begin{tabular}{clcc}
+\toprule
+\textbf{No.} & \textbf{Hyperparameter Setting} & \textbf{Arg-I} & \textbf{Arg-C} \\
+\midrule
+1 & DRER ($\theta=0$) & 71.7 & 68.8 \\
+2 & DRER ($\theta=0.05$) & 71.8 & 68.9 \\
+3 & DRER ($\theta=0.10$) & 72.0 & 69.2 \\
+\textbf{4} & \textbf{DRER ($\theta=0.15$)} & \textbf{72.1} & \textbf{69.4} \\
+5 & DRER ($\theta=0.20$) & 71.8 & 68.7 \\
+6 & DRER ($\theta=0.30$) & 70.2 & 67.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:threshold_analysis}, when the threshold increases from 0 to 0.15, model performance improves slightly and reaches the best result at $\theta=0.15$, where Arg-I and Arg-C are 72.1\% and 69.4\%, respectively. Compared with $\theta=0$, this setting improves Arg-C by 0.6 percentage points. This indicates that DRER is not sensitive to threshold changes within the low-threshold range. The reason is that, after multi-round calibration with textual discrimination evidence and structural discrimination evidence, the final argument-existence probabilities of most roles have formed a relatively clear separation: roles whose arguments should be extracted usually have high probabilities, while argument-absent roles usually have low probabilities. Therefore, when the threshold changes within a low range, only a small number of boundary cases change their final decisions, and the overall extraction results fluctuate only slightly.
+
+However, when the threshold is further increased to 0.30, model performance drops significantly, with Arg-C decreasing to 67.0\%, a drop of 2.4 percentage points from the best setting. This shows that an overly high threshold makes the final extraction strategy too conservative. Some roles that truly have arguments but do not receive sufficiently high existence probabilities may be incorrectly classified as argument-absent, which harms final argument extraction performance.
+
+Overall, the threshold has a certain influence on model performance, but DRER remains relatively stable in the low-threshold range from 0 to 0.15. This suggests that the role discrimination states themselves already have strong discriminative ability. Therefore, $\theta=0.15$ is used as the default setting, which preserves the recall of roles that truly have arguments while further suppressing erroneous extraction from roles with low argument-existence probabilities, thus achieving the best overall extraction performance.
+
+\section{Summary}
+
+The supplementary results provide additional evidence for the main claims of DRER. The complete main results show that role-existence reasoning improves both role activation decisions and final argument-span extraction. The analysis experiments further show that the gains come from three complementary sources: multi-level prior initialization for role states, dual-stream interaction between semantic representations and discrimination states, and a moderate number of iterative reasoning rounds.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{sample-base}
+
+\end{document}
